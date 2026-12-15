@@ -1,0 +1,135 @@
+/* ===== Page structure: header, main area, hero, grids, footer ===== */
+header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px clamp(16px, 5vw, 56px);
+  background: var(--card);
+  border-bottom: 4px solid var(--accent);
+}
+.logo {
+  margin-right: auto;
+  font: 600 1.6rem var(--font-head);
+  color: var(--primary);
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  gap: 6px;
+}
+nav a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+nav a:hover {
+  background: var(--secondary);
+}
+nav a[aria-current="page"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 5vw, 56px) 64px;
+}
+.view {
+  display: none;
+  padding-top: 36px;
+}
+.view.on {
+  display: block;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 40px;
+  align-items: center;
+}
+.hero-art {
+  position: relative;
+}
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: -14px 14px 14px -14px;
+  background: var(--secondary);
+  border-radius: 36px;
+  z-index: 0;
+}
+.hero-art::after {
+  content: "⭐";
+  position: absolute;
+  right: -8px;
+  top: -18px;
+  font-size: 2rem;
+}
+.hero-art img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  border: 6px solid var(--card);
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  max-width: 1000px;
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+  margin-top: 24px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px clamp(16px, 5vw, 56px);
+  background: var(--secondary);
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .hero,
+  .detail {
+    grid-template-columns: 1fr;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+}

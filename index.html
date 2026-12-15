@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>WonderTales – Audio Stories for Kids</title>
+    <meta
+      name="description"
+      content="Fifteen original audio stories for children in five genres: bedtime, animals, adventure, learning and fairy tales."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500;600&family=Noto+Sans+Khmer:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/languages.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="#home" id="logo"></a>
+      <nav aria-label="Main">
+        <a href="#home" data-v="home">Home</a>
+        <a href="#explore" data-v="explore">Explore stories</a>
+        <a href="#plans" data-v="plans">Plans</a>
+      </nav>
+      <select id="lang" aria-label="Language">
+        <option value="en">English</option>
+        <option value="km">ខ្មែរ</option>
+        <option value="zh">中文</option>
+      </select>
+      <button class="btn ghost" id="theme" aria-pressed="false">☾ Dark</button>
+    </header>
+
+    <main>
+      <section class="view" id="v-home">
+        <div class="hero">
+          <div>
+            <p class="kick" id="kick"></p>
+            <h1 id="h1"></h1>
+            <p id="hp"></p>
+            <div class="row">
+              <a class="btn" href="#explore">Explore stories</a
+              ><a class="btn ghost" href="#plans">See plans</a>
+            </div>
+          </div>
+          <div class="hero-art">
+            <img id="heroimg" alt="Illustrated fox under a bright moon" />
+          </div>
+        </div>
+        <h2 style="margin-top: 48px">Find a story for every moment</h2>
+        <div class="chips" id="homechips"></div>
+        <h2>Popular stories</h2>
+        <div class="grid" id="popular"></div>
+        <div class="band">
+          <h2>A plan for every family</h2>
+          <p>Unlimited stories from $4.99 a month. Cancel anytime.</p>
+          <a class="btn" href="#plans">Choose your plan</a>
+        </div>
+      </section>
+
+      <section class="view" id="v-explore">
+        <h1>Explore stories</h1>
+        <p>Find the right story by age, genre, or title.</p>
+        <input
+          type="search"
+          id="q"
+          placeholder="Search stories…"
+          aria-label="Search stories"
+        />
+        <div class="chips" id="cats"></div>
+        <div class="chips" id="ages"></div>
+        <div class="grid" id="results"></div>
+        <p id="none" hidden>
+          No stories match. Clear a filter or try another word.
+        </p>
+      </section>
+
+      <section class="view" id="v-story">
+        <p><a href="#explore">← Back to stories</a></p>
+        <div class="detail">
+          <img id="simg" alt="" />
+          <div>
+            <p class="kick" id="sg"></p>
+            <h1 id="st"></h1>
+            <p id="sd"></p>
+            <p id="sm"></p>
+            <h3>What you will hear</h3>
+            <p>
+              A warm narrator and a gentle story made for little imaginations.
+            </p>
+            <div class="row">
+              <a class="btn accent" href="#player" id="playbtn">▶ Play story</a>
+              <button class="btn ghost" id="fav" aria-pressed="false">
+                ♡ Add to favourites
+              </button>
+              <button class="btn ghost" id="share">↗ Share story</button>
+            </div>
+            <p id="msg" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="v-player">
+        <div class="player">
+          <img id="pimg" alt="" />
+          <h2 id="pt" style="margin-top: 20px"></h2>
+          <p style="margin: 0 auto" id="pnote">Narrated story</p>
+          <input
+            class="seek"
+            id="seek"
+            type="range"
+            min="0"
+            max="1000"
+            value="0"
+            aria-label="Seek"
+          />
+          <div class="time">
+            <span id="cur">00:00</span><span id="dur">00:00</span>
+          </div>
+          <div class="ctl">
+            <button class="btn ghost" id="b15">↶ 15s</button>
+            <button class="btn play" id="pp" aria-label="Play">▶</button>
+            <button class="btn ghost" id="f15">15s ↷</button>
+          </div>
+          <div class="row" style="justify-content: center">
+            <button class="btn ghost" id="spd">Playback speed 1×</button>
+            <button class="btn ghost" id="slp" aria-pressed="false">
+              Sleep timer: off
+            </button>
+          </div>
+          <p style="margin: 24px auto 0">
+            <a href="#player" id="next">Next story →</a>
+          </p>
+          <audio id="aud" preload="metadata"></audio>
+        </div>
+      </section>
+
+      <section class="view" id="v-plans">
+        <h1>Choose your plan</h1>
+        <p>
+          Enjoy unlimited stories and make listening part of your routine. Every
+          plan includes unlimited access to stories you can read or listen to.
+        </p>
+        <div class="plans">
+          <div class="plan">
+            <span class="badge">Flexible</span>
+            <h3>Monthly</h3>
+            <div class="price">$4.99<small> / month</small></div>
+            <ul>
+              <li>Unlimited stories</li>
+              <li>One child profile</li>
+              <li>Cancel anytime</li>
+            </ul>
+            <button class="btn ghost sub">Choose Monthly</button>
+          </div>
+          <div class="plan">
+            <span class="badge">Most popular</span>
+            <h3>Family</h3>
+            <div class="price">$7.99<small> / month</small></div>
+            <ul>
+              <li>Up to 4 child profiles</li>
+              <li>Save favourites</li>
+              <li>Listen on multiple devices</li>
+            </ul>
+            <button class="btn ghost sub">Choose Family</button>
+          </div>
+          <div class="plan">
+            <span class="badge">Best for a full year</span>
+            <h3>Yearly</h3>
+            <div class="price">$49.99<small> / year</small></div>
+            <ul>
+              <li>All Family plan features</li>
+              <li>One payment for the year</li>
+            </ul>
+            <button class="btn ghost sub">Choose Yearly</button>
+          </div>
+        </div>
+        <p id="subm" role="status" style="margin-top: 20px"></p>
+      </section>
+    </main>
+
+    <footer><span id="fl"></span><a href="#plans">Plans</a></footer>
+
+    <script src="js/data/stories.js"></script>
+    <script src="js/data/translations.js"></script>
+    <script src="js/core/i18n.js"></script>
+    <script src="js/core/app.js"></script>
+    <script src="js/features/theme.js"></script>
+    <script src="js/features/explore.js"></script>
+    <script src="js/features/story.js"></script>
+    <script src="js/features/plans.js"></script>
+    <script src="js/features/player.js"></script>
+    <script src="js/core/router.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

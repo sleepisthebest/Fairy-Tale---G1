@@ -1,0 +1,91 @@
+/* ===== Colours, fonts and sizes. Change the look of the whole site here. ===== */
+:root {
+  /* Brand palette */
+  --primary: #6a35c4;
+  --secondary: #f1e6ff;
+  --accent: #ffb85c;
+  --bg: #fbf6ff;
+
+  /* Supporting colours */
+  --ink: #2a1650; /* main text */
+  --muted: #6b5a8e;
+  --card: #ffffff;
+  --line: #e6d8fa;
+  --on-primary: #ffffff; /* text on purple buttons */
+  --on-accent: #3a2100; /* text on orange buttons */
+  --shadow: 0 8px 22px rgba(106, 53, 196, 0.14);
+
+  /* Shape and type */
+  --radius: 26px;
+  --radius-sm: 16px;
+  --font-head: "Fredoka", "Poppins", sans-serif;
+  --font-body: "Poppins", sans-serif;
+
+  /* Soft tint used for the genre labels (changes per genre below) */
+  --g-bg: var(--secondary);
+  --g-fg: var(--primary);
+}
+
+/* Genre tints: 0 Bedtime, 1 Animals, 2 Adventure, 3 Learning, 4 Fairy Tales */
+[data-g="0"] {
+  --g-bg: #e4dcff;
+  --g-fg: #4b2a99;
+}
+[data-g="1"] {
+  --g-bg: #ffebcc;
+  --g-fg: #8a4b00;
+}
+[data-g="2"] {
+  --g-bg: #ddf4ea;
+  --g-fg: #0f6b4b;
+}
+[data-g="3"] {
+  --g-bg: #ffe0ea;
+  --g-fg: #9b1f4f;
+}
+[data-g="4"] {
+  --g-bg: #f1e6ff;
+  --g-fg: #6a35c4;
+}
+[data-g="-1"] {
+  --g-bg: var(--card);
+  --g-fg: var(--ink);
+}
+
+/* Dark mode (the Dark button in the header) */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #b794ff;
+  --secondary: #33265c;
+  --bg: #171027;
+  --ink: #f3ecff;
+  --muted: #b9a8dd;
+  --card: #241a3f;
+  --line: #3a2c66;
+  --on-primary: #1b1233;
+  --shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+[data-theme="dark"] [data-g="0"] {
+  --g-bg: #3a2d66;
+  --g-fg: #d9ccff;
+}
+[data-theme="dark"] [data-g="1"] {
+  --g-bg: #4a3418;
+  --g-fg: #ffd9a0;
+}
+[data-theme="dark"] [data-g="2"] {
+  --g-bg: #17402f;
+  --g-fg: #b5ebd2;
+}
+[data-theme="dark"] [data-g="3"] {
+  --g-bg: #4a2036;
+  --g-fg: #ffc2d8;
+}
+[data-theme="dark"] [data-g="4"] {
+  --g-bg: #3a2d66;
+  --g-fg: #e6d8ff;
+}
+[data-theme="dark"] [data-g="-1"] {
+  --g-bg: var(--card);
+  --g-fg: var(--ink);
+}

@@ -1,0 +1,34 @@
+/* ===== Fonts and spacing for Khmer and Chinese ===== */
+html[lang="km"] body,
+html[lang="km"] select,
+html[lang="km"] .btn,
+html[lang="km"] .chip,
+html[lang="km"] h1,
+html[lang="km"] h2,
+html[lang="km"] h3,
+html[lang="km"] .logo,
+html[lang="km"] .price {
+  font-family: "Noto Sans Khmer", "Poppins", sans-serif;
+}
+html[lang="zh"] body,
+html[lang="zh"] select,
+html[lang="zh"] .btn,
+html[lang="zh"] .chip,
+html[lang="zh"] h1,
+html[lang="zh"] h2,
+html[lang="zh"] h3,
+html[lang="zh"] .logo,
+html[lang="zh"] .price {
+  font-family: "Noto Sans SC", "Poppins", sans-serif;
+}
+html[lang="km"] body {
+  line-height: 1.9;
+}
+html[lang="km"] h1,
+html[lang="km"] h2,
+html[lang="km"] h3 {
+  line-height: 1.6;
+}
+html[lang="zh"] body {
+  line-height: 1.8;
+}
